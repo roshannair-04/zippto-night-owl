@@ -61,3 +61,12 @@ tab is a fixed global randomized readout, independent of the sidebar filters.
 Streamlit Community Cloud deployment: select this public repository, branch
 `main`, entrypoint `dashboard/app.py`, Python 3.11, and deploy. The root
 `requirements.txt` contains only dashboard runtime dependencies.
+
+## Submission documents
+
+- [One-page CFO decision memo](reports/cfo_memo.pdf)
+- [Final analytical report and SQL appendix](reports/final_report.pdf)
+- [AI judgment and verification log](docs/AI_USAGE.md)
+
+Generate PDFs after running the cleaning, economics and dashboard-data pipeline:
+`uv run python -m src.report`. ReportLab is a development dependency only.

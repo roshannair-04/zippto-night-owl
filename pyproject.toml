@@ -14,4 +14,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest"]
+dev = [
+    "pytest",
+    "reportlab>=5.2.0",
+]
