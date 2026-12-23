@@ -22,3 +22,7 @@ All timestamps will be interpreted in IST. The raw dataset is excluded from vers
 - `reports/`: CFO memo and final report
 - `tests/`: automated validation
 - `docs/`: methodology and AI usage
+
+## License
+
+Project code is MIT licensed. This does not grant rights to the supplied challenge dataset.
