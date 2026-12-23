@@ -26,3 +26,10 @@ All timestamps will be interpreted in IST. The raw dataset is excluded from vers
 ## License
 
 Project code is MIT licensed. This does not grant rights to the supplied challenge dataset.
+
+## M1 — Data quality
+
+Run `uv run python -m src.cleaning` and `uv run python -m pytest -q`.
+The pipeline uses explicit timezone conversion, canonical city mapping, event
+deduplication, test/cancelled exclusion and refund reconciliation. See
+[the data quality audit](reports/data_quality.md) for counts and decisions.

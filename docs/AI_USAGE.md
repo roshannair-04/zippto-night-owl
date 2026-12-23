@@ -14,3 +14,13 @@ DuckDB 2.0.1 raised an AttributeError because the relation no longer supports
 that method. Replacing it with `fetchall()` and reading the single result row
 verified the count of 340,249 raw records against the earlier independent
 Python CSV count. This is a real tooling error, not a business-analysis error.
+
+## Cleaning decision: duplicate detection
+
+The initial inspection counted 1,133 exact row duplicates. That is a useful
+diagnostic but insufficient for Q10. Comparing records sharing the same event
+ID revealed 2,569 additional duplicates differing by city spelling and/or
+UTC/IST encoding. Normalizing both fields before deduplicating produced 3,702
+total removals. The independent CSV test deduplicates by ID and checks that
+canonicalized attributes agree, corroborating the SQL result. The raw UTC row
+count is taken before any deduplication.
