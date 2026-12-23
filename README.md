@@ -1,0 +1,24 @@
+# Zippto Night Owl
+
+An analytical investigation of the profitability and customer behavior of midnight-to-4 AM grocery delivery for the Accio AI Open Data Analyst (Gen AI) Build round.
+
+## Status
+
+Project setup. Analytical results are not yet validated.
+
+## Reproduce locally
+
+1. Install Python 3.11 and uv.
+2. Extract the official challenge dataset into `data/raw/`.
+3. Run `uv sync` to install dependencies.
+
+All timestamps will be interpreted in IST. The raw dataset is excluded from version control; obtain it from the competition portal.
+
+## Project structure
+
+- `src/`: data transformations and analytical pipelines
+- `sql/`: reproducible SQL answers
+- `dashboard/`: Streamlit dashboard
+- `reports/`: CFO memo and final report
+- `tests/`: automated validation
+- `docs/`: methodology and AI usage

@@ -1,0 +1,17 @@
+[project]
+name = "zippto-night-owl"
+version = "0.1.0"
+description = "Unit economics and experiment analysis for overnight grocery delivery"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "duckdb",
+    "numpy",
+    "pandas",
+    "plotly",
+    "scipy",
+    "statsmodels",
+    "streamlit",
+]
+
+[dependency-groups]
+dev = ["pytest"]
