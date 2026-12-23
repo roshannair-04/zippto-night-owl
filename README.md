@@ -46,3 +46,18 @@ fixed store-night reconciliation and refund sensitivity.
 Run `uv run python -m src.experiment`. See the [experiment report](reports/experiment.md)
 for randomisation checks, customer-level intention-to-treat outcomes, ratio-aware
 confidence intervals, multiplicity adjustments, and the weekly novelty effect.
+
+## M5 — Dashboard
+
+Local: `uv run streamlit run dashboard/app.py`.
+
+The dashboard ships only precomputed aggregate assets (no customer or order
+records). Reproduce those assets from the official dataset using
+`uv run python -m src.dashboard_data`. Filters cover city, store drill-down,
+hour band, launch week and experiment assignment. Repeat rates are computed at
+the precise filter grain rather than summing distinct customers. The experiment
+tab is a fixed global randomized readout, independent of the sidebar filters.
+
+Streamlit Community Cloud deployment: select this public repository, branch
+`main`, entrypoint `dashboard/app.py`, Python 3.11, and deploy. The root
+`requirements.txt` contains only dashboard runtime dependencies.
