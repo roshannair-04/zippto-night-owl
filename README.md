@@ -40,3 +40,9 @@ Run `uv run python -m src.economics` to generate local economic tables and the
 [12-question answer table](reports/answers.md). See the
 [unit economics report](reports/unit_economics.md) for the component breakdown,
 fixed store-night reconciliation and refund sensitivity.
+
+## M4 — Experiment readout
+
+Run `uv run python -m src.experiment`. See the [experiment report](reports/experiment.md)
+for randomisation checks, customer-level intention-to-treat outcomes, ratio-aware
+confidence intervals, multiplicity adjustments, and the weekly novelty effect.

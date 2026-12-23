@@ -24,3 +24,14 @@ UTC/IST encoding. Normalizing both fields before deduplicating produced 3,702
 total removals. The independent CSV test deduplicates by ID and checks that
 canonicalized attributes agree, corroborating the SQL result. The raw UTC row
 count is taken before any deduplication.
+
+## Experiment statistical verification
+
+AI implemented Welch intervals on customer-level outcomes and delta-method
+influence scores for order-weighted ratios. Tests compare the Welch result
+against scipy's independent t-test, check ratio weighting, and reconcile the
+eight weekly frequencies to the overall experiment counts. The initial report
+printed an underflowed floating-point p-value as 0 for the largest test
+statistic; this was corrected to report a bound (<1e-300), not an impossible
+claim of exact zero probability. Allocated fixed-cost outcomes are explicitly
+qualified as conditional/descriptive because store costs are shared.
