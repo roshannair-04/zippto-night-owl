@@ -33,3 +33,10 @@ Run `uv run python -m src.cleaning` and `uv run python -m pytest -q`.
 The pipeline uses explicit timezone conversion, canonical city mapping, event
 deduplication, test/cancelled exclusion and refund reconciliation. See
 [the data quality audit](reports/data_quality.md) for counts and decisions.
+
+## M2 and M3 — Unit economics and business questions
+
+Run `uv run python -m src.economics` to generate local economic tables and the
+[12-question answer table](reports/answers.md). See the
+[unit economics report](reports/unit_economics.md) for the component breakdown,
+fixed store-night reconciliation and refund sensitivity.
