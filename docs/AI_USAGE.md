@@ -35,3 +35,17 @@ printed an underflowed floating-point p-value as 0 for the largest test
 statistic; this was corrected to report a bound (<1e-300), not an impossible
 claim of exact zero probability. Allocated fixed-cost outcomes are explicitly
 qualified as conditional/descriptive because store costs are shared.
+
+## Bonus verification
+
+AI helped propose seasonal and recent-mean forecasting candidates. Chronological
+validation selected the recent 14-day mean instead of a more complex model;
+a separate final 14-day holdout gives 2.86% WAPE. Tests confirm holdout changes
+cannot affect validation scores or model selection. The forecast is conditional
+on unchanged policy and uses approximate residual-block scenario ranges.
+
+The ask-the-data feature deliberately uses a constrained rule-based parser rather
+than an LLM. It reads aggregate outputs and does not execute user-written SQL.
+Tests cover the twelve required questions, unsupported prompts, scope limitations
+and the Streamlit chat interaction. This avoids hallucinated numerical answers,
+while limiting the supported phrasing and combinations of filters.

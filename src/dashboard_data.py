@@ -1,7 +1,7 @@
 """Generate public, aggregate-only dashboard assets from validated local data."""
 import json
 import duckdb
-from src.cleaning import ROOT, load, validate
+from src.cleaning import ROOT, load, validate, audit
 from src.economics import build_economics, check_economics
 from src.experiment import build_experiment, analyze
 
@@ -58,6 +58,7 @@ def export(conn, destination=ASSETS):
     conn.execute("COPY (SELECT store_id,city,night_enabled FROM stores ORDER BY city,store_id) TO ? (HEADER, DELIMITER ',')",[str(destination/"stores.csv")])
     r=analyze(conn)
     (destination/"experiment.json").write_text(json.dumps(r,indent=2,default=str)+"\n")
+    (destination/"data_quality.json").write_text(json.dumps(audit(conn),indent=2,default=str)+"\n")
 
 
 def main():

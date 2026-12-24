@@ -1,0 +1,89 @@
+{
+  "raw_rows": 340249,
+  "exact_duplicates": 1133,
+  "all_duplicates": 3702,
+  "unique_rows": 336547,
+  "raw_utc_rows": 102224,
+  "raw_city_alias_rows": 102359,
+  "utc_rows_changing_night_classification": 17710,
+  "raw_test_rows": 917,
+  "unique_test_rows": 900,
+  "unique_cancelled_non_test": 8661,
+  "raw_refund_rows": 10128,
+  "unique_refund_rows": 10005,
+  "clean_delivered_rows": 316981,
+  "refunds_after_observation_end": 36,
+  "raw_missing_promo_code": 280899,
+  "raw_missing_delivered_minutes": 18921,
+  "clean_missing_delivered_minutes": 0,
+  "clean_missing_promo_code": 259991,
+  "clean_test_rows": 0,
+  "clean_non_delivered_rows": 0,
+  "clean_noncanonical_city_rows": 0,
+  "clean_duplicate_rows": 0,
+  "normalized_additional_duplicates": 2569,
+  "validation": {
+    "unknown city or timestamp": 0,
+    "conflicting records per ID": 0,
+    "invalid status": 0,
+    "orphan or inconsistent refunds": 0,
+    "invalid delivered values": 0,
+    "night on disabled store after launch": 0,
+    "missing or inconsistent dimensions": 0,
+    "duplicate delivered ID": 0,
+    "unreconciled refund GMV": "0.00",
+    "delivered count mismatch": 0,
+    "duplicate or null customers key": 0,
+    "duplicate or null stores key": 0,
+    "duplicate or null riders key": 0,
+    "duplicate or null experiment_assignment key": 0
+  },
+  "raw_city_counts": {
+    "BLR": 11501,
+    "Bangalore": 11578,
+    "Bengaluru": 80300,
+    "Bombay": 15687,
+    "Gurgaon": 9228,
+    "Gurugram": 42640,
+    "Hyd": 9035,
+    "Hyderabad": 42111,
+    "Mumbai": 72839,
+    "bengaluru ": 11624,
+    "gurugram": 9088,
+    "hyderabad ": 9041,
+    "mumbai": 15577
+  },
+  "clean_city_counts": {
+    "Bengaluru": 107135,
+    "Gurugram": 56772,
+    "Hyderabad": 56044,
+    "Mumbai": 97030
+  },
+  "status_counts_unique": [
+    {
+      "status": "CANCELLED",
+      "is_test": false,
+      "rows": 8661
+    },
+    {
+      "status": "CANCELLED",
+      "is_test": true,
+      "rows": 30
+    },
+    {
+      "status": "DELIVERED",
+      "is_test": false,
+      "rows": 316981
+    },
+    {
+      "status": "DELIVERED",
+      "is_test": true,
+      "rows": 870
+    },
+    {
+      "status": "REFUNDED",
+      "is_test": false,
+      "rows": 10005
+    }
+  ]
+}

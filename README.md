@@ -70,3 +70,14 @@ Streamlit Community Cloud deployment: select this public repository, branch
 
 Generate PDFs after running the cleaning, economics and dashboard-data pipeline:
 `uv run python -m src.report`. ReportLab is a development dependency only.
+
+## Bonus analyses
+
+- Daytime ordering behavior: [experiment report](reports/experiment.md).
+- Four-week demand forecast: `uv run python -m src.forecast`; [chronological validation and forecast](reports/forecast.md).
+- Ask-the-data chat: the Streamlit tab maps natural-language questions to verified
+  aggregate metrics or predefined analysis summaries. It is rule-based, not a
+  generative model; it declines unsupported requests and never runs arbitrary SQL.
+
+Regenerate public dashboard assets with `uv run python -m src.dashboard_data`
+and `uv run python -m src.forecast`; both require the locally supplied data.

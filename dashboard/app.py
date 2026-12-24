@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
+from ask_data import answer as answer_data
 
 ASSETS = Path(__file__).resolve().parent / "assets"
 TEAL, RED, BLUE, MUTED = "#52D8C6", "#FA8A88", "#7BA7F7", "#A6B9C9"
@@ -93,7 +94,7 @@ def main():
         if band=="night" and n:
             if r.total_margin<0: st.warning(f"Overnight contribution loss: {inr(r.total_margin)} ({inr(r.total_margin/n,2)} per order).")
             else: st.success(f"Overnight contribution: {inr(r.total_margin)} ({inr(r.total_margin/n,2)} per order).")
-    overview,testing,details=st.tabs(["Operations","Free-delivery experiment","Definitions & data quality"])
+    overview,testing,forecast_tab,chat_tab,details=st.tabs(["Operations","Free-delivery experiment","Demand forecast","Ask the data","Definitions & quality"])
     with overview:
         c1,c2=st.columns(2)
         with c1:
@@ -163,6 +164,42 @@ def main():
         exp["holm_p_value"]=exp.holm_p_value.map(lambda x:"<1e-300" if x==0 else f"{x:.3g}")
         st.dataframe(exp,hide_index=True,width="stretch")
         st.caption("95% confidence intervals at assigned-customer level. Allocated fixed-cost margins are descriptive conditional on shared operating costs.")
+    with forecast_tab:
+        st.subheader("Four-week night demand forecast")
+        fc=json.loads((ASSETS/"forecast.json").read_text())
+        st.caption("All cities · 23 Nov–20 Dec 2026 · unchanged operating and pricing policy")
+        x,y,z=st.columns(3)
+        x.metric("Forecast orders",f"{fc['total_forecast']:,}")
+        y.metric("Holdout WAPE",f"{fc['holdout']['wape_pct']:.2f}%")
+        z.metric("Holdout daily MAE",f"{fc['holdout']['mae']:.1f}")
+        h=pd.DataFrame(fc["history"]); h["date"]=pd.to_datetime(h.date)
+        h["week"]=h.date.dt.to_period("W-SUN").dt.start_time
+        historical=h.groupby("week").orders.sum().reset_index()
+        future=pd.DataFrame(fc["weekly"])
+        fig=go.Figure()
+        fig.add_trace(go.Scatter(x=historical.week,y=historical.orders,mode="lines+markers",name="Observed",line=dict(color=BLUE,width=3)))
+        fig.add_trace(go.Scatter(x=pd.to_datetime(future.week_start),y=future.orders,mode="lines+markers",name="Forecast",line=dict(color=TEAL,width=3,dash="dash"),
+            error_y=dict(type="data",symmetric=False,array=future.high80-future.orders,arrayminus=future.orders-future.low80,color=MUTED)))
+        st.plotly_chart(styled(fig,360,"Weekly night orders"),width="stretch")
+        st.dataframe(future,hide_index=True,width="stretch")
+        st.caption("Approximate 80% scenario ranges: five centered weekly backtest residual blocks. Not calibrated coverage guarantees. Only eight weeks of observations; no external covariates.")
+        st.link_button("Forecast methodology","https://github.com/roshannair-04/zippto-night-owl/blob/main/reports/forecast.md")
+    with chat_tab:
+        st.subheader("Ask the data")
+        st.caption("Rule-based natural-language analysis over verified aggregates. No LLM, external API, or generated SQL; unsupported questions are declined.")
+        fc=json.loads((ASSETS/"forecast.json").read_text())
+        quality=json.loads((ASSETS/"data_quality.json").read_text())
+        if "messages" not in st.session_state: st.session_state.messages=[]
+        st.write("Try: What is the night margin in Hyderabad? | Which city has the highest net GMV? | Compare night and day AOV. | Was free delivery effective?")
+        for item in st.session_state.messages:
+            with st.chat_message(item["role"]): st.markdown(item["content"])
+        prompt=st.chat_input("Ask about Zippto's data",key="zippto_chat")
+        if prompt:
+            st.session_state.messages.append({"role":"user","content":prompt})
+            with st.chat_message("user"): st.markdown(prompt)
+            response=answer_data(prompt,metrics,experiment,fc,quality)
+            st.session_state.messages.append({"role":"assistant","content":response})
+            with st.chat_message("assistant"):st.markdown(response)
     with details:
         st.subheader("Analysis definitions")
         st.markdown("""
