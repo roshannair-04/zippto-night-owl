@@ -1,10 +1,12 @@
 # Zippto Night Owl
 
+**[Live public dashboard](https://roshannair-04-zippto-night-owl-dashboardapp-r5n5x1.streamlit.app/)** | [Final report](reports/final_report.pdf) | [CFO memo](reports/cfo_memo.pdf)
+
 An analytical investigation of the profitability and customer behavior of midnight-to-4 AM grocery delivery for the Accio AI Open Data Analyst (Gen AI) Build round.
 
 ## Status
 
-Project setup. Analytical results are not yet validated.
+All mandatory requirements and three bonus analyses implemented; public dashboard deployed and verified.
 
 ## Reproduce locally
 
@@ -58,7 +60,7 @@ hour band, launch week and experiment assignment. Repeat rates are computed at
 the precise filter grain rather than summing distinct customers. The experiment
 tab is a fixed global randomized readout, independent of the sidebar filters.
 
-Streamlit Community Cloud deployment: select this public repository, branch
+Live deployment: https://roshannair-04-zippto-night-owl-dashboardapp-r5n5x1.streamlit.app/ (public, verified). To redeploy on Streamlit Community Cloud, select this public repository, branch
 `main`, entrypoint `dashboard/app.py`, Python 3.11, and deploy. The root
 `requirements.txt` contains only dashboard runtime dependencies.
 

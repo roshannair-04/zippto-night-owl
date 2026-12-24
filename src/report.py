@@ -17,6 +17,7 @@ TEAL=colors.HexColor("#077C70"); RED=colors.HexColor("#A93D3B")
 PALE=colors.HexColor("#EAF3F3"); RULE=colors.HexColor("#D8E1E7")
 W,H=A4; LEFT=42; WIDTH=W-84
 REPO="https://github.com/roshannair-04/zippto-night-owl"
+LIVE="https://roshannair-04-zippto-night-owl-dashboardapp-r5n5x1.streamlit.app/"
 
 
 def para(c,text,y,size=10.5,leading=None,color=INK,bold=False,x=LEFT,width=WIDTH):
@@ -207,7 +208,7 @@ def final_report(a,q,e,df,base):
     fc=json.loads((ROOT/"dashboard/assets/forecast.json").read_text())
     y=para(c,f"Four-week night-demand forecast: {fc['total_forecast']:,} orders (23 Nov - 20 Dec), with an approximate 80% scenario range of {fc['scenario_total_low80']:,} to {fc['scenario_total_high80']:,}. Recent 14-day mean selected by chronological validation; separate final holdout WAPE {fc['holdout']['wape_pct']:.2f}%. Conditional on unchanged policy; eight weeks is limited. "+markdown_link("Methodology",REPO+"/blob/main/reports/forecast.md"),y,10,14)-14
     y=label(c,"Dashboard",y)
-    y=para(c,"Streamlit dashboard uses exact-filter aggregates for city, store, hour band, week and experiment group: orders, GMV, AOV, margin/order, repeat and on-time. It also includes cost bridge, hourly demand, weekly trend and a fixed-sample experiment tab. The forecast and constrained natural-language data assistant are included. Source and local launch command: "+markdown_link("dashboard README",REPO)+" . Public hosting link will be added to the repository once deployment is verified.",y,10,14)-15
+    y=para(c,"Streamlit dashboard uses exact-filter aggregates for city, store, hour band, week and experiment group: orders, GMV, AOV, margin/order, repeat and on-time. It also includes cost bridge, hourly demand, weekly trend and a fixed-sample experiment tab. The forecast and constrained natural-language data assistant are included. Source and local launch command: "+markdown_link("dashboard README",REPO)+". Public app: "+markdown_link("Open live Streamlit dashboard",LIVE)+". Verified public access and hosted chat.",y,10,14)-15
     y=label(c,"AI judgment and independent verification",y)
     y=para(c,"AI helped profile CSV files, implement SQL and tests, build the UI and draft reports. The initial DuckDB relation smoke test incorrectly used fetchone(); the installed version rejected it. We replaced it with fetchall() and independently matched the 340,249-row count. Initial exact duplicate profiling (1,133) was insufficient for the business question; canonical normalization exposed 2,569 more, and an independent CSV/datetime implementation reconciled 3,702 removals. Statistical output initially printed an underflowed p-value as zero; corrected to a bound. Tests also verify cost reconciliation, empty nights, experimental denominator, ratios and dashboard filters.",y,10,14)-12
     y=para(c,"Risk: only eight launch weeks, possible shared-capacity interference, and a specified simplified cost model. All raw data is excluded from Git; report and public dashboard contain aggregate results.",y,10,14)-10
